@@ -5,6 +5,12 @@ module.exports = defineConfig({
   use: {
     browserName: 'chromium',
     headless: true,
+    baseURL: process.env.BASE_URL || 'http://localhost:3000',
   },
-  globalSetup: './global-setup',
+  webServer: {
+    command: 'npm start',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+    timeout: 30000,
+  },
 });
